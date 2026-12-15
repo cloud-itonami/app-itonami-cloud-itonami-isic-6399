@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-639-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6399",
+  "ontologySha256": "7b60d22b196dfc1eeb71f90f34dea6cd7be2cf1df492f8fcfa705b6f6698cc58",
+  "ontologyMetadataSha256": "f1715e42b84eebbecb1f974515809f67e5e2712b172acd3d180c51d2bab9d982",
+  "sdkTreeSha256": "6199ceacf21575f0d3bf7397e1c447ce344d601c1bd09d78894c628cafde6add",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fd529c75fb8b697f0ed5544b2fc5820969d41091b052f253361c2612e057f8bd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0665b41281f1e824f8f00b29e5ffea5713545d8d15057bbd031129ab396f37bc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "db9d389b932a6afe347733e2d4e7c5f3b765216c2162701177ecfe3644687207"
+    },
+    {
+      "path": "sdk/ontology/actions/delistStalePosting.ts",
+      "sha256": "2c148066ecd532a2cde3f6934a11220853a9be8e7b4896085affca84de06b9b3"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestPostingFromFeed.ts",
+      "sha256": "5864736daa1a88901c67743241cfa5ad90deab86892e44d776262965c688bb61"
+    },
+    {
+      "path": "sdk/ontology/actions/publishPostingToIndex.ts",
+      "sha256": "b9603ccb58f6e44211ac5dc23cd167cc69d5cd046d0bdf4d0149693758d1719f"
+    },
+    {
+      "path": "sdk/ontology/actions/runRegulatoryAssessment.ts",
+      "sha256": "d96d3e3c85cd7e72861af3567f902a164123b4f0f880b1c172e45084d637dbe7"
+    },
+    {
+      "path": "sdk/ontology/actions/updateFreshnessPolicy.ts",
+      "sha256": "2abad51f137bbe3fa77e9e467d19d0357d62fcde6b946bc57a60830c1267e2c3"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyOperatorIdentity.ts",
+      "sha256": "3efc20fd5f548abc2a209ebdd154592df4068e720d636139dafcce1c02da4561"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f12427657b08f682dda008ed791f8111da4b8cd1241a84b4f59c775110f349ee"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bcc1ec632b79bf23355b333296956881ba901cc8d26a1b41140cf085eef14de1"
+    },
+    {
+      "path": "sdk/ontology/objects/FreshnessPolicy.ts",
+      "sha256": "589995be5ab0a5d5c3e38fc5e773708bb3afb9915ab67d2189be281bcebe9ab7"
+    },
+    {
+      "path": "sdk/ontology/objects/JobPosting.ts",
+      "sha256": "880fbc513fb6daccb7e1c29a1ffeed2bf74dd5f9c8dc2397d772fd2f7e5efc63"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorAccount.ts",
+      "sha256": "80930dc0c65094f7f9bccef33889bfe362b9bd98dab7fcf7172216acadc8f7a3"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "93a7b3563c0f992af7a97882554c80a78a46185f20a9e14fa6e90aba501e81f1"
+    },
+    {
+      "path": "sdk/ontology/objects/SearchIndexEntry.ts",
+      "sha256": "b4f21923c621025b6df828a39762bc4a02bc610cd1d879dbaa616402521dc51a"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceFeed.ts",
+      "sha256": "6db85d5c9135fb7d2f3fa908faa3bda01132e2537bfbc03b015ba6b1000fc445"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
