@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobPosting } from './JobPosting.js';
+import type { Isic6399ConceptNode } from './Isic6399ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorAccount {
+export namespace Isic6399CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'lastActiveAt'
-    | 'operatorId'
-    | 'operatorName'
-    | 'operatorRole'
-    | 'registeredAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedPostings: JobPosting.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6399ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,39 +82,33 @@ export namespace OperatorAccount {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorRole'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly operatorRole: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RegisteredAt'
-     */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace OperatorAccount {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorAccount, OperatorAccount.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6399CrosswalkEdge, Isic6399CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorAccount.Props = keyof OperatorAccount.Props,
-  > = $Osdk.Instance<OperatorAccount, OPTIONS, K>;
+    K extends keyof Isic6399CrosswalkEdge.Props = keyof Isic6399CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6399CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorAccount.Props = keyof OperatorAccount.Props,
+    K extends keyof Isic6399CrosswalkEdge.Props = keyof Isic6399CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorAccount extends $ObjectTypeDefinition {
+export interface Isic6399CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorAccount';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic6399CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorAccount.ObjectSet;
-    props: OperatorAccount.Props;
-    linksType: OperatorAccount.Links;
-    strictProps: OperatorAccount.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'OperatorAccount';
-    description: 'A qualified operator who manages the job-search portal, including ingest configuration and posting governance.';
-    displayName: 'Operator Account';
+    objectSet: Isic6399CrosswalkEdge.ObjectSet;
+    props: Isic6399CrosswalkEdge.Props;
+    linksType: Isic6399CrosswalkEdge.Links;
+    strictProps: Isic6399CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6399CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6399 concepts to external registries.';
+    displayName: 'ISIC-6399 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,42 @@ export interface OperatorAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedPostings: $ObjectMetadata.Link<JobPosting, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6399ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +217,33 @@ export interface OperatorAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'TargetConceptCode'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorRole'
+       *   display name: 'TargetSchemeCode'
        */
-      operatorRole: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RegisteredAt'
-       */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface OperatorAccount extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorAccount';
+    rid: 'ri.Isic6399CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorAccount = {
+export const Isic6399CrosswalkEdge = {
   type: 'object',
-  apiName: 'OperatorAccount',
+  apiName: 'Isic6399CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorAccount',
+    rid: 'ri.Isic6399CrosswalkEdge',
   },
-} satisfies OperatorAccount & { internalDoNotUseMetadata: { rid: string } } as OperatorAccount;
+} satisfies Isic6399CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6399CrosswalkEdge;

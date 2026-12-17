@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,296 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objJobPosting = defineObject({
-  apiName: "JobPosting",
-  displayName: "Job Posting",
-  pluralDisplayName: "Job Postings",
-  description: "A single job advertisement ingested from a source feed and managed through the portal lifecycle.",
-  primaryKeyPropertyApiName: "postingId",
-  titlePropertyApiName: "postingId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsic6399SchemeEntry = defineObject({
+  apiName: "Isic6399SchemeEntry",
+  displayName: "ISIC-6399 Scheme Entry",
+  pluralDisplayName: "ISIC-6399 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-6399).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    postingId: str(),
-    title: str(),
-    employerName: str(),
-    jurisdictionCode: str(),
-    salaryRangeMin: dbl(),
-    salaryRangeMax: dbl(),
-    isPublished: bool(),
-    feedId: str(),
-    operatorId: str(),
-    policyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSourceFeed = defineObject({
-  apiName: "SourceFeed",
-  displayName: "Source Feed",
-  pluralDisplayName: "Source Feeds",
-  description: "An upstream data feed from which job postings are ingested into the portal.",
-  primaryKeyPropertyApiName: "feedId",
-  titlePropertyApiName: "feedId",
+export const objIsic6399ConceptNode = defineObject({
+  apiName: "Isic6399ConceptNode",
+  displayName: "ISIC-6399 Concept Node",
+  pluralDisplayName: "ISIC-6399 Concept Nodes",
+  description: "Deterministic classification node implementing oac.SangyoKeizaiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    feedId: str(),
-    feedUrl: str(),
-    feedName: str(),
-    isActive: bool(),
-    lastSyncAt: ts(),
-    ingestionIntervalMinutes: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRegulatoryAssessment = defineObject({
-  apiName: "RegulatoryAssessment",
-  displayName: "Regulatory Assessment",
-  pluralDisplayName: "Regulatory Assessments",
-  description: "A per-jurisdiction job-advertising regulatory evaluation applied to a posting.",
-  primaryKeyPropertyApiName: "assessmentId",
-  titlePropertyApiName: "assessmentId",
+export const objIsic6399CrosswalkEdge = defineObject({
+  apiName: "Isic6399CrosswalkEdge",
+  displayName: "ISIC-6399 Crosswalk Edge",
+  pluralDisplayName: "ISIC-6399 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISIC-6399 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    assessmentId: str(),
-    jurisdictionCode: str(),
-    complianceStatus: str(),
-    violationCount: int(),
-    assessedAt: ts(),
-    requiresRemediation: bool(),
-    postingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSearchIndexEntry = defineObject({
-  apiName: "SearchIndexEntry",
-  displayName: "Search Index Entry",
-  pluralDisplayName: "Search Index Entrys",
-  description: "A published entry in the public job-search index, representing a live posting visible to job seekers.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
+export const objIsic6399Receipt = defineObject({
+  apiName: "Isic6399Receipt",
+  displayName: "ISIC-6399 Yataverse Receipt",
+  pluralDisplayName: "ISIC-6399 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISIC-6399.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entryId: str(),
-    indexedAt: ts(),
-    searchRank: int(),
-    clickCount: int(),
-    isDelisted: bool(),
-    delistedAt: ts(),
-    postingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objOperatorAccount = defineObject({
-  apiName: "OperatorAccount",
-  displayName: "Operator Account",
-  pluralDisplayName: "Operator Accounts",
-  description: "A qualified operator who manages the job-search portal, including ingest configuration and posting governance.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operatorId: str(),
-    operatorName: str(),
-    operatorRole: str(),
-    isVerified: bool(),
-    registeredAt: ts(),
-    lastActiveAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFreshnessPolicy = defineObject({
-  apiName: "FreshnessPolicy",
-  displayName: "Freshness Policy",
-  pluralDisplayName: "Freshness Policys",
-  description: "A configurable policy governing when postings are delisted based on age and staleness criteria.",
-  primaryKeyPropertyApiName: "policyId",
-  titlePropertyApiName: "policyId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    policyId: str(),
-    maxAgeDays: int(),
-    minRefreshIntervalHours: int(),
-    autoDelistEnabled: bool(),
-    updatedBy: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkSourceFeedProvidesPosting = defineLink({
-  apiName: "sourceFeedProvidesPosting",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objSourceFeed,
+    object: objIsic6399SchemeEntry,
     metadata: {
-      apiName: "postings",
-      displayName: "postings",
-      pluralDisplayName: "postings",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objJobPosting,
+    object: objIsic6399ConceptNode,
     metadata: {
-      apiName: "sourceFeed",
-      displayName: "sourceFeed",
-      pluralDisplayName: "sourceFeed",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "feedId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkJobPostingHasAssessment = defineLink({
-  apiName: "jobPostingHasAssessment",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objJobPosting,
+    object: objIsic6399ConceptNode,
     metadata: {
-      apiName: "assessments",
-      displayName: "assessments",
-      pluralDisplayName: "assessments",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegulatoryAssessment,
+    object: objIsic6399CrosswalkEdge,
     metadata: {
-      apiName: "jobPosting",
-      displayName: "jobPosting",
-      pluralDisplayName: "jobPosting",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "postingId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkJobPostingIndexedAs = defineLink({
-  apiName: "jobPostingIndexedAs",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objJobPosting,
+    object: objIsic6399SchemeEntry,
     metadata: {
-      apiName: "indexEntries",
-      displayName: "indexEntries",
-      pluralDisplayName: "indexEntries",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSearchIndexEntry,
+    object: objIsic6399Receipt,
     metadata: {
-      apiName: "jobPosting",
-      displayName: "jobPosting",
-      pluralDisplayName: "jobPosting",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "postingId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkOperatorManagesPosting = defineLink({
-  apiName: "operatorManagesPosting",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isic6399ToRepositoryAnchor",
   one: {
-    object: objOperatorAccount,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "managedPostings",
-      displayName: "managedPostings",
-      pluralDisplayName: "managedPostings",
+      apiName: "isic6399GovernedRecords",
+      displayName: "isic6399GovernedRecords",
+      pluralDisplayName: "isic6399GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objJobPosting,
+    object: objIsic6399SchemeEntry,
     metadata: {
-      apiName: "operator",
-      displayName: "operator",
-      pluralDisplayName: "operator",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operatorId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkFreshnessPolicyGovernsPosting = defineLink({
-  apiName: "freshnessPolicyGovernsPosting",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isic6399ToCanonicalParent",
   one: {
-    object: objFreshnessPolicy,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "governedPostings",
-      displayName: "governedPostings",
-      pluralDisplayName: "governedPostings",
+      apiName: "isic6399SchemeItems",
+      displayName: "isic6399SchemeItems",
+      pluralDisplayName: "isic6399SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objJobPosting,
+    object: objIsic6399SchemeEntry,
     metadata: {
-      apiName: "freshnessPolicy",
-      displayName: "freshnessPolicy",
-      pluralDisplayName: "freshnessPolicy",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "policyId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionIngestPostingFromFeed = defineCreateObjectAction({
-  objectType: objJobPosting,
-  apiName: "ingest-posting-from-feed",
-  displayName: "Ingest Posting from Feed",
-  description: "Creates a new JobPosting record from an active SourceFeed, populating core fields and setting the ingestedAt timestamp.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsic6399SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISIC-6399 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    postingId: reqStr(),
-    title: reqStr(),
-    employerName: reqStr(),
-    jurisdictionCode: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -327,17 +363,17 @@ export const actionIngestPostingFromFeed = defineCreateObjectAction({
   },
 });
 
-export const actionRunRegulatoryAssessment = defineCreateObjectAction({
-  objectType: objRegulatoryAssessment,
-  apiName: "run-regulatory-assessment",
-  displayName: "Run Regulatory Assessment",
-  description: "Executes a jurisdiction-specific job-advertising regulatory check on a posting and records the compliance verdict.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsic6399ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISIC-6399 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    assessmentId: reqStr(),
-    jurisdictionCode: reqStr(),
-    complianceStatus: reqStr(),
-    violationCount: reqInt(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -346,74 +382,17 @@ export const actionRunRegulatoryAssessment = defineCreateObjectAction({
   },
 });
 
-export const actionPublishPostingToIndex = defineCreateObjectAction({
-  objectType: objSearchIndexEntry,
-  apiName: "publish-posting-to-index",
-  displayName: "Publish Posting to Index",
-  description: "Creates a SearchIndexEntry for a compliant JobPosting, making it visible in the public job-search portal.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsic6399CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISIC-6399.",
   status: "active",
   parameterConfiguration: {
-    entryId: reqStr(),
-    indexedAt: reqTs(),
-    searchRank: reqInt(),
-    clickCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDelistStalePosting = defineCreateObjectAction({
-  objectType: objSearchIndexEntry,
-  apiName: "delist-stale-posting",
-  displayName: "Delist Stale Posting",
-  description: "Marks a SearchIndexEntry as delisted when it exceeds the freshness policy's maxAgeDays threshold.",
-  status: "active",
-  parameterConfiguration: {
-    entryId: reqStr(),
-    indexedAt: reqTs(),
-    searchRank: reqInt(),
-    clickCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyOperatorIdentity = defineCreateObjectAction({
-  objectType: objOperatorAccount,
-  apiName: "verify-operator-identity",
-  displayName: "Verify Operator Identity",
-  description: "Sets the isVerified flag to true for an OperatorAccount after identity confirmation through the portal's identity subsystem.",
-  status: "active",
-  parameterConfiguration: {
-    operatorId: reqStr(),
-    operatorName: reqStr(),
-    operatorRole: reqStr(),
-    isVerified: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateFreshnessPolicy = defineCreateObjectAction({
-  objectType: objFreshnessPolicy,
-  apiName: "update-freshness-policy",
-  displayName: "Update Freshness Policy",
-  description: "Modifies the maxAgeDays, minRefreshIntervalHours, or autoDelistEnabled parameters of an existing FreshnessPolicy.",
-  status: "active",
-  parameterConfiguration: {
-    policyId: reqStr(),
-    maxAgeDays: reqInt(),
-    minRefreshIntervalHours: reqInt(),
-    autoDelistEnabled: reqBool(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
